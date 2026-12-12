@@ -8,6 +8,13 @@
       "when": 1796700208373,
       "tag": "0000_create_private_couple_memory_mural",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797087386047,
+      "tag": "0001_create_couple_agenda",
+      "breakpoints": true
     }
   ]
 }

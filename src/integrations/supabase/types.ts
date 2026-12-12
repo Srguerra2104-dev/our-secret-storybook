@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      agenda_events: {
+        Row: {
+          author_id: string
+          completed: boolean
+          couple_id: string
+          created_at: string
+          event_date: string
+          event_time: string | null
+          id: string
+          location: string
+          notes: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          completed?: boolean
+          couple_id: string
+          created_at?: string
+          event_date: string
+          event_time?: string | null
+          id?: string
+          location?: string
+          notes?: string
+          title: string
+        }
+        Update: {
+          author_id?: string
+          completed?: boolean
+          couple_id?: string
+          created_at?: string
+          event_date?: string
+          event_time?: string | null
+          id?: string
+          location?: string
+          notes?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agenda_events_couple_id_fkey"
+            columns: ["couple_id"]
+            isOneToOne: false
+            referencedRelation: "couples"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       couple_members: {
         Row: {
           couple_id: string
