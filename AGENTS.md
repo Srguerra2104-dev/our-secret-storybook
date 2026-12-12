@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep shared agenda persistence in `agenda_events` with couple-membership RLS; both partners can manage plans without exposing another diary.
+- Keep agenda date ranges and navigation in the browser-safe `src/lib/agenda.ts`; use local calendar dates and Monday-based weeks to avoid timezone shifts.
