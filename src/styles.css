@@ -236,5 +236,13 @@
 
 @media (min-width: 768px) { .memory-grid { column-count: 2; } }
 @media (min-width: 1280px) { .memory-grid { column-count: 3; } }
-@media (max-width: 767px) { .memory-grid { column-count: 1; } .book-cover::before { inset: 0.75rem; } .book-cover::after { inset: 0.95rem; } }
+@media (max-width: 767px) {
+  .memory-grid { column-count: 1; }
+  .memory-card { margin-bottom: 1.25rem; }
+  .memory-card:nth-child(3n + 1), .memory-card:nth-child(3n + 2) { transform: none; }
+  .chapter-number { font-size: 5rem; }
+  .book-cover::before { inset: 0.75rem; }
+  .book-cover::after { inset: 0.95rem; }
+}
+@media (hover: none) { .memory-card:hover { transform: none; box-shadow: 0 10px 24px color-mix(in oklab, var(--foreground) 10%, transparent); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

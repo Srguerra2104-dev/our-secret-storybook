@@ -106,14 +106,14 @@ export function AddMemoryDialog({ open, onOpenChange, coupleId, songs }: Props) 
             <input type="file" accept="image/*,video/*" className="sr-only" onChange={(e) => chooseFile(e.target.files?.[0] ?? null)} />
           </label>
           {file && <p className="flex items-center gap-2 text-xs text-muted-foreground">{isVideo ? <FileVideo className="size-4" /> : <Camera className="size-4" />}{file.name}<button type="button" className="ml-auto cursor-pointer text-primary hover:underline" onClick={() => setFile(null)}>Trocar arquivo</button></p>}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div><label htmlFor="memory-title" className="form-label">Título do momento</label><input id="memory-title" className="form-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex.: Nosso primeiro pôr do sol" required maxLength={100} /></div>
-            <div><label htmlFor="memory-date" className="form-label">Data</label><input id="memory-date" type="date" className="form-input" value={date} onChange={(e) => setDate(e.target.value)} required /></div>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className="min-w-0"><label htmlFor="memory-title" className="form-label">Título do momento</label><input id="memory-title" className="form-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex.: Nosso primeiro pôr do sol" required maxLength={100} /></div>
+            <div className="min-w-0"><label htmlFor="memory-date" className="form-label">Data</label><input id="memory-date" type="date" className="form-input" value={date} onChange={(e) => setDate(e.target.value)} required /></div>
           </div>
           <div><label htmlFor="memory-caption" className="form-label">Uma legenda para lembrar</label><textarea id="memory-caption" className="form-textarea min-h-24" value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="O que esse momento significa para você?" maxLength={1000} /></div>
           <div><label htmlFor="memory-song" className="form-label">Trilha sonora desta memória</label><select id="memory-song" className="form-input" value={songId} onChange={(e) => setSongId(e.target.value)}><option value="">Sem música</option>{songs.map((song) => <option key={song.id} value={song.id}>{song.title}{song.artist ? ` — ${song.artist}` : ""}</option>)}</select>{songs.length === 0 && <p className="mt-2 text-xs text-muted-foreground">Adicione uma música em “Nossa trilha” para poder escolhê-la aqui.</p>}</div>
           {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
-          <div className="flex justify-end gap-3"><Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button><Button type="submit" disabled={busy || !file}>{busy ? <Loader2 className="animate-spin" /> : <Camera />}Guardar no diário</Button></div>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3"><Button type="button" variant="ghost" className="w-full sm:w-auto" onClick={() => onOpenChange(false)}>Cancelar</Button><Button type="submit" className="w-full sm:w-auto" disabled={busy || !file}>{busy ? <Loader2 className="animate-spin" /> : <Camera />}Guardar no diário</Button></div>
         </form>
       </DialogContent>
     </Dialog>

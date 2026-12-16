@@ -13,7 +13,7 @@ export function MusicPlayer({ song, compact = false }: { song: Tables<"songs">; 
 
   return (
     <div className={cn("overflow-hidden rounded-lg border border-border bg-secondary/55", compact && "bg-secondary/35")}>
-      <div className="flex items-center gap-3 p-3">
+      <div className="flex min-w-0 items-center gap-2 p-3 sm:gap-3">
         <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
           <Music2 className="size-4" />
         </div>
@@ -22,8 +22,8 @@ export function MusicPlayer({ song, compact = false }: { song: Tables<"songs">; 
           <p className="truncate text-xs text-muted-foreground">{song.artist || providerLabel(song.provider)}</p>
         </div>
         {!playing && parsed?.embedUrl && (
-          <Button type="button" size="sm" variant="outline" onClick={() => setPlaying(true)}>
-            <Play /> Tocar
+          <Button type="button" size="sm" variant="outline" className="shrink-0 max-sm:px-2.5" aria-label={`Tocar ${song.title}`} onClick={() => setPlaying(true)}>
+            <Play /> <span className="max-sm:hidden">Tocar</span>
           </Button>
         )}
         <Button asChild type="button" size="icon" variant="ghost" className="size-8">

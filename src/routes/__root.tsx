@@ -52,5 +52,5 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  return <QueryClientProvider client={queryClient}><AuthProvider><Outlet /><Toaster position="bottom-right" richColors closeButton /></AuthProvider></QueryClientProvider>;
+  return <QueryClientProvider client={queryClient}><AuthProvider><Outlet /><Toaster position="top-center" richColors closeButton /></AuthProvider></QueryClientProvider>;
 }

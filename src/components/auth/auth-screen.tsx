@@ -74,15 +74,15 @@ export function AuthScreen() {
 
   return (
     <main className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
-      <section className="book-cover relative flex min-h-[340px] items-center justify-center overflow-hidden px-8 py-16 text-center text-sidebar-foreground lg:min-h-screen lg:px-16">
+      <section className="book-cover relative flex min-h-[300px] items-center justify-center overflow-hidden px-6 py-10 text-center text-sidebar-foreground sm:py-16 lg:min-h-screen lg:px-16">
         <div className="relative z-10 flex max-w-lg flex-col items-center page-enter">
-          <p className="mb-10 text-[0.65rem] font-medium uppercase tracking-[0.4em] text-sidebar-foreground/60">Edição especial · Nº 01</p>
-          <div className="book-ornament mb-12"><BookOpen className="size-7" strokeWidth={1.2} /></div>
+          <p className="mb-7 text-[0.6rem] font-medium uppercase tracking-[0.25em] text-sidebar-foreground/60 sm:mb-10 sm:text-[0.65rem] sm:tracking-[0.4em]">Edição especial · Nº 01</p>
+          <div className="book-ornament mb-8 sm:mb-12"><BookOpen className="size-7" strokeWidth={1.2} /></div>
           <p className="mb-3 font-serif text-xl italic text-gold">Um romance escrito a quatro mãos</p>
-          <h1 className="font-serif text-5xl leading-[0.95] font-medium tracking-tight sm:text-6xl lg:text-7xl">O diário da<br /><em className="text-gold">“Catita”</em></h1>
+          <h1 className="font-serif text-4xl leading-[0.95] font-medium tracking-tight sm:text-6xl lg:text-7xl">O diário da<br /><em className="text-gold">“Catita”</em></h1>
           <div className="my-8 h-px w-24 bg-gold/60" />
           <p className="max-w-sm font-serif text-lg leading-7 text-sidebar-foreground/70">Toda grande história guarda pistas. As nossas estão entre fotografias, cartas e canções.</p>
-          <div className="mt-12 flex items-center gap-3 text-[0.6rem] uppercase tracking-[0.28em] text-sidebar-foreground/50"><Heart className="size-3 text-gold" /> Garoto Bobo + Pedra de Açúcar <Heart className="size-3 text-gold" /></div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-[0.55rem] uppercase tracking-[0.16em] text-sidebar-foreground/50 sm:mt-12 sm:gap-3 sm:text-[0.6rem] sm:tracking-[0.28em]"><Heart className="size-3 shrink-0 text-gold" /><span>Garoto Bobo + Pedra de Açúcar</span><Heart className="size-3 shrink-0 text-gold" /></div>
         </div>
       </section>
 
